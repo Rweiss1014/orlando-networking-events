@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orlando Networking Events</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Orlando Networking Events</h1>
+            <p class="subtitle">Business, Tech & L&D networking events in one place</p>
+        </div>
+        <div class="header-actions">
+            <button id="refreshBtn" class="btn btn-primary">Refresh Events</button>
+        </div>
+    </header>
+
+    <main>
+        <aside class="filters">
+            <h3>Filters</h3>
+
+            <div class="filter-group">
+                <label for="searchInput">Search</label>
+                <input type="text" id="searchInput" placeholder="Search events...">
+            </div>
+
+            <div class="filter-group">
+                <label for="sourceFilter">Source</label>
+                <select id="sourceFilter">
+                    <option value="">All Sources</option>
+                    <option value="eventbrite">Eventbrite</option>
+                    <option value="meetup">Meetup</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="categoryFilter">Category</label>
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="freeOnlyFilter">
+                    Free events only
+                </label>
+            </div>
+
+            <div class="stats-box">
+                <h4>Stats</h4>
+                <p><span id="totalEvents">-</span> total events</p>
+                <p><span id="upcomingEvents">-</span> upcoming</p>
+                <p class="last-refresh">Last refresh: <span id="lastRefresh">-</span></p>
+            </div>
+        </aside>
+
+        <section class="events-container">
+            <div class="events-header">
+                <h2>Upcoming Events <span id="eventCount" class="count-badge">0</span></h2>
+            </div>
+
+            <div id="eventsList" class="events-list">
+                <div class="loading">Loading events...</div>
+            </div>
+        </section>
+    </main>
+
+    <div id="refreshModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Refreshing Events...</h3>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p id="refreshStatus">Fetching from sources...</p>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

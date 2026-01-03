@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+events.db
+test_events.json
+.env
+venv/
+.venv/
